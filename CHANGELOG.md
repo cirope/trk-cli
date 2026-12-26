@@ -2,7 +2,7 @@
 
 What changed in each release of `trk`, for the people who use it.
 
-## 0.5.3
+## Unreleased
 
 - `trk card show` shows the agent's detailed answer under the short
   response it proposes for the customer, and no longer repeats an answer as
@@ -11,6 +11,8 @@ What changed in each release of `trk`, for the people who use it.
   web may be enough: single sign-on has to be renewed there.
 - `trk logout` says when the session may still be valid on the server,
   instead of reporting it as revoked.
+- Built with Go 1.27.5, which fixes security problems in Go's standard
+  library.
 
 ## 0.5.2
 
