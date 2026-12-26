@@ -13,6 +13,14 @@ stdout '"id": "BaHtsbhzVDa9"'
 stdout '"pull_request": null'
 stdout '"notes": "Has the new_export flag on."'
 
+# The agent's full answer goes under the short one for the customer.
+fake-trk card.get.detailed_response
+exits 0 trk card show BaHtsbhzVDa9
+cmp stdout detailed.txt
+exits 0 trk card show BaHtsbhzVDa9 --json
+stdout '"detailed_response": "The export writes Latin-1'
+fake-trk card.get.ok card.markdown.ok
+
 # --markdown is the server's document, untouched.
 fixture-body card.markdown.ok card.md
 exits 0 trk card show BaHtsbhzVDa9 --markdown
@@ -64,6 +72,39 @@ Rows come out as mojibake in Excel.
 Conversation
   agent · Nov 13 12:15
   Which Excel version shows it?
+
+Files
+  trace.log  35 B
+-- detailed.txt --
+CSV export loses accents
+BaHtsbhzVDa9 · Product › Support · To do
+http://trk.test/boards/TyzgACHc57CG/cards/BaHtsbhzVDa9
+
+Type:         bug
+Priority:     high
+State:        open
+Due:          Fri Nov 27, 2026 (in 14 days)
+Owners:       Ana Ruiz
+Tags:         Billing
+Agent:        on
+Branch:       trk/card-BaHtsbhzVDa9
+
+Board details
+  Docs:    https://docs.example.com (Product)
+  Website: https://example.com (Product)
+  Tests:   mix precommit (Support)
+
+Customers
+  Acme: Has the new_export flag on.
+
+Rows come out as mojibake in Excel.
+
+Conversation
+  agent · Nov 13 12:30 · proposed response
+  We found why the accents break. Until it is fixed, open the file as Latin-1.
+  Detailed answer:
+  The export writes Latin-1 in `lib/export.ex`, so accents break in Excel.
+  Note: Nothing was changed. Decide whether to fix it.
 
 Files
   trace.log  35 B

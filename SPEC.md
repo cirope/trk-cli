@@ -133,8 +133,8 @@ Signed in as Franco Catena (Hullop).
 ### 4.2 `trk logout`, `trk whoami`
 
 - `trk logout` revokes the token on the server, then forgets it locally.
-  It succeeds even when the server cannot be reached (it says so). On a
-  401 it forgets the token too, but says it may still be valid (see 6.3).
+  It succeeds even when the server cannot be reached (it says so). A
+  401 means the token no longer works, so it counts as revoked (see 6.3).
 - `trk whoami` prints the person, the organization, the host, and when
   the session expires. Exit code 4 when not signed in (see 4.8).
 
@@ -364,7 +364,8 @@ A token approved through single sign-on answers 401 while the person's
 last sign-in through it, from any browser, is more than 14 days old, and
 works again once they sign in on the web. So a 401 does not mean the token
 is dead: the CLI keeps it, and suggests signing in on the web as well as
-`trk login`.
+`trk login`. Signing out is the exception: the server revokes the token
+whether or not single sign-on has lapsed.
 
 ### 6.4 Why no pasted tokens in v1
 

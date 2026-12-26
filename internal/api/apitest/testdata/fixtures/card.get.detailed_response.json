@@ -1,0 +1,108 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/cards/BaHtsbhzVDa9"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "active_at": "2026-11-13T12:30:00Z",
+      "agent": true,
+      "archived_at": null,
+      "area": null,
+      "attachments": [
+        {
+          "byte_size": 35,
+          "content_type": "text/plain",
+          "filename": "trace.log",
+          "id": "At5tRaCe9Lg2",
+          "inserted_at": "2026-11-12T09:05:00Z",
+          "message_id": null,
+          "path": "attachments/trace.log",
+          "url": "http://trk.test/api/v1/attachments/At5tRaCe9Lg2"
+        }
+      ],
+      "attachments_next_page_token": null,
+      "board": {
+        "id": "TyzgACHc57CG",
+        "name": "Support",
+        "path": [
+          "Product",
+          "Support"
+        ],
+        "repository": "cirope/trk",
+        "status": "active"
+      },
+      "board_details": [
+        {
+          "board": "Product",
+          "name": "Docs",
+          "value": "https://docs.example.com"
+        },
+        {
+          "board": "Product",
+          "name": "Website",
+          "value": "https://example.com"
+        },
+        {
+          "board": "Support",
+          "name": "Tests",
+          "value": "mix precommit"
+        }
+      ],
+      "branch": "trk/card-BaHtsbhzVDa9",
+      "closed_at": null,
+      "column": {
+        "id": "Cq3mRkT8vWx2",
+        "name": "To do",
+        "role": "todo"
+      },
+      "commits": [],
+      "commits_next_page_token": null,
+      "customers": [
+        {
+          "id": "Cu5tAcme7Qx3",
+          "name": "Acme",
+          "notes": "Has the new_export flag on."
+        }
+      ],
+      "description": "Rows come out as mojibake in Excel.",
+      "due_on": "2026-11-27",
+      "due_window": "later",
+      "email": null,
+      "id": "BaHtsbhzVDa9",
+      "inserted_at": "2026-11-12T09:00:00Z",
+      "messages": [
+        {
+          "author": "agent",
+          "body": "Nothing was changed. Decide whether to fix it.",
+          "detailed_response": "The export writes Latin-1 in `lib/export.ex`, so accents break in Excel.",
+          "id": "3FUbYFACTQAf",
+          "inserted_at": "2026-11-13T12:30:00Z",
+          "proposed_response": "We found why the accents break. Until it is fixed, open the file as Latin-1."
+        }
+      ],
+      "messages_next_page_token": null,
+      "owners": [
+        {
+          "id": "Us7rAnaRz2Kp",
+          "name": "Ana Ruiz"
+        }
+      ],
+      "priority": "high",
+      "pull_request": null,
+      "state": "open",
+      "tags": [
+        {
+          "color": "blue",
+          "id": "Tg2BiLLing9x",
+          "name": "Billing"
+        }
+      ],
+      "title": "CSV export loses accents",
+      "type": "bug",
+      "updated_at": "2026-11-13T12:15:32Z",
+      "url": "http://trk.test/boards/TyzgACHc57CG/cards/BaHtsbhzVDa9"
+    }
+  }
+}

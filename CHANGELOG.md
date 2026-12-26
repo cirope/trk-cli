@@ -2,6 +2,12 @@
 
 What changed in each release of `trk`, for the people who use it.
 
+## Unreleased
+
+- `trk logout` no longer warns that the session may still be valid when Trk
+  does not accept it: Trk now revokes sessions even when single sign-on has
+  to be renewed, so one it does not accept is already dead.
+
 ## 0.5.4
 
 - `trk card show` shows the agent's detailed answer under the short
