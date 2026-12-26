@@ -2,7 +2,7 @@
 
 What changed in each release of `trk`, for the people who use it.
 
-## Unreleased
+## 0.5.4
 
 - `trk card show` shows the agent's detailed answer under the short
   response it proposes for the customer, and no longer repeats an answer as
