@@ -2,6 +2,16 @@
 
 What changed in each release of `trk`, for the people who use it.
 
+## Unreleased
+
+- `trk card show` shows the agent's detailed answer under the short
+  response it proposes for the customer, and no longer repeats an answer as
+  its note. The card JSON gains `messages[].detailed_response`.
+- When Trk does not accept your session, `trk` says that signing in on the
+  web may be enough: single sign-on has to be renewed there.
+- `trk logout` says when the session may still be valid on the server,
+  instead of reporting it as revoked.
+
 ## 0.5.2
 
 - `trk mail` is gone: held email is reviewed in Trk's web app only, and

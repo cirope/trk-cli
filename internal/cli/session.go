@@ -173,7 +173,10 @@ func newLogoutCmd(a *app) *cobra.Command {
 				var apiErr *api.Error
 				switch {
 				case errors.Is(err, api.ErrUnauthorized):
-					// Already expired or revoked: nothing left to revoke.
+					// Expired, revoked, or waiting for a single sign-on on the
+					// web, after which it would work again: trk cannot tell.
+					revoked = false
+					fmt.Fprintln(a.env.Stderr, "trk: the server did not accept the session, so it was not revoked and may still be valid; check in Trk's account settings.")
 				case errors.As(err, &apiErr):
 					revoked = false
 					fmt.Fprintf(a.env.Stderr, "trk: the server did not revoke the session (%s); revoke it in Trk's account settings.\n", apiErr.Message)

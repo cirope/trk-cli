@@ -207,6 +207,51 @@ func TestCardProposedResponse(t *testing.T) {
 	}
 }
 
+// A short proposed response comes with the agent's full answer under it.
+func TestCardDetailedResponse(t *testing.T) {
+	c := fixtureCard(t)
+	c.Messages[0].Body = "I checked it in the importer."
+	c.Messages[0].ProposedResponse = ptr("Choose **UTF-8** in the export dialog.")
+	c.Messages[0].DetailedResponse = ptr("The export writes UTF-8.\n\nExcel guesses another encoding.\n")
+	var b bytes.Buffer
+	Card(&b, &c, Style{Now: now})
+	want := "  agent · Nov 13 09:15 · proposed response\n" +
+		"  Choose **UTF-8** in the export dialog.\n" +
+		"  Detailed answer:\n" +
+		"  The export writes UTF-8.\n" +
+		"  \n" +
+		"  Excel guesses another encoding.\n" +
+		"  Note: I checked it in the importer.\n"
+	if !strings.Contains(b.String(), want) {
+		t.Errorf("conversation:\n%s\nwant it to contain:\n%s", b.String(), want)
+	}
+}
+
+// Without a note of the agent's, the body repeats one of its answers,
+// which is shown once.
+func TestCardAnswerIsNotRepeatedAsNote(t *testing.T) {
+	short, full := "Choose UTF-8.", "The export writes UTF-8; Excel guesses."
+	for name, tt := range map[string]struct {
+		body     string
+		detailed *string
+	}{
+		"body is the proposed response": {short + "\n", nil},
+		"body is the detailed answer":   {full + "\n", &full},
+	} {
+		t.Run(name, func(t *testing.T) {
+			c := fixtureCard(t)
+			c.Messages[0].Body = tt.body
+			c.Messages[0].ProposedResponse = &short
+			c.Messages[0].DetailedResponse = tt.detailed
+			var b bytes.Buffer
+			Card(&b, &c, Style{Now: now})
+			if got := strings.Count(b.String(), strings.TrimSpace(tt.body)); got != 1 {
+				t.Errorf("the answer appears %d times, want 1:\n%s", got, b.String())
+			}
+		})
+	}
+}
+
 // A card that came by email says so, and a customer's message is headed
 // by the sender.
 func TestCardFromEmail(t *testing.T) {

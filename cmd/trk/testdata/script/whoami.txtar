@@ -24,6 +24,9 @@ fake-trk me.unauthorized
 exits 4 trk whoami
 stderr 'expired or was revoked'
 stderr 'trk login'
+# So is a single sign-on to renew on the web, which keeps the session.
+stderr 'single sign-on'
+stderr 'on the web'
 
 # --verbose logs requests on stderr, never the token.
 exits 4 trk whoami --verbose

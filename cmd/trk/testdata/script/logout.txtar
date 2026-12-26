@@ -9,6 +9,21 @@ exits 4 trk whoami
 exits 0 trk logout
 stdout 'Not signed in'
 
+# The server turning the session down does not prove it is revoked: it
+# works again after a single sign-on renewed on the web. trk forgets it,
+# and does not claim it revoked it.
+fake-trk device.code.fast device.token.ok me.ok session.delete.unauthorized
+exits 0 trk login --no-browser
+exits 0 trk logout
+stdout 'Signed out of http://127.0.0.1'
+stderr 'may still be valid'
+stderr 'account settings'
+exits 4 trk whoami
+stderr 'not signed in'
+exits 0 trk login --no-browser
+exits 0 trk logout --json
+stdout '"revoked": false'
+
 # It succeeds when the server cannot be reached, and says so.
 env TRK_HOST=http://127.0.0.1:1
 env TRK_TOKEN=test_access_token

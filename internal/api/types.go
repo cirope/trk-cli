@@ -176,10 +176,13 @@ type Message struct {
 	Author     string `json:"author"`
 	AuthorName string `json:"author_name,omitzero"` // Who wrote a human message.
 	Body       string `json:"body"`
-	// ProposedResponse is, on an agent's message from a question turn, the
-	// response it proposes for the customer (Markdown); Body is then its
-	// note about it. nil on every other message.
+	// ProposedResponse is, on an agent's message, the response it proposes
+	// for the customer (Markdown); Body is then its note, or a copy of an
+	// answer when it left none. nil when it proposes nothing.
 	ProposedResponse *string `json:"proposed_response"`
+	// DetailedResponse is the agent's full answer for the team (Markdown),
+	// when ProposedResponse is a short version of it. nil otherwise.
+	DetailedResponse *string `json:"detailed_response"`
 	// From is the sender of a customer's message (Author "customer").
 	From *Address `json:"from,omitzero"`
 	// Mentions are the names of the people a note to the team called.

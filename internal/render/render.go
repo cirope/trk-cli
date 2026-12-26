@@ -248,11 +248,17 @@ func Card(w io.Writer, c *api.Card, s Style) {
 				fmt.Fprintf(w, "  %s\n", indent(strings.TrimRight(m.Body, "\n"), "  "))
 				continue
 			}
-			// As the web app shows it: the response proposed for the
-			// customer, then the agent's note about it.
+			// The response proposed for the customer, the full answer behind
+			// it, then the agent's note, unless it only repeats one of them.
 			fmt.Fprintf(w, "  %s\n", s.paint(dim, head+" · proposed response"))
 			fmt.Fprintf(w, "  %s\n", indent(strings.TrimRight(*m.ProposedResponse, "\n"), "  "))
-			if note := strings.TrimSpace(m.Body); note != "" {
+			detailed := strings.TrimSpace(deref(m.DetailedResponse))
+			if detailed != "" {
+				fmt.Fprintf(w, "  %s\n", s.paint(dim, "Detailed answer:"))
+				fmt.Fprintf(w, "  %s\n", indent(detailed, "  "))
+			}
+			note := strings.TrimSpace(m.Body)
+			if note != "" && note != detailed && note != strings.TrimSpace(*m.ProposedResponse) {
 				fmt.Fprintf(w, "  %s\n", s.paint(dim, "Note: "+indent(note, "  ")))
 			}
 		}

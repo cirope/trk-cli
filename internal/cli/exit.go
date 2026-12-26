@@ -71,7 +71,7 @@ func exitCode(err error) int {
 // message is err as one sentence for a person.
 func message(err error) string {
 	if errors.Is(err, api.ErrUnauthorized) {
-		return "your session expired or was revoked; run trk login to sign in again"
+		return "your session expired or was revoked, or your single sign-on needs renewing: sign in to Trk on the web and try again, or run trk login"
 	}
 	return err.Error()
 }

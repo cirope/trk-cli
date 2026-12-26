@@ -2,10 +2,10 @@
 
 `trk` is the command-line client for trk (`../trk`). **`SPEC.md` is the
 brief**: read it before writing anything. This file is the short list of
-rules to follow while implementing it.
+rules to follow while working on it.
 
-The repository starts with documents only. There is no Go code yet, and
-Go may not be installed on the machine (`brew install go`).
+The CLI is built and released (see `CHANGELOG.md`). `make check` runs the
+whole gate; `make release` cuts a release, and only the user runs it.
 
 ## The product, in one paragraph
 
@@ -79,24 +79,10 @@ codes.
 
 ### The server
 
-- The API in SPEC section 7 **does not exist yet**. It is built in
-  `../trk`, by that repository's rules (`../trk/AGENTS.md`). Do not work
-  around a missing endpoint from the CLI: add it to the contract.
+- The API in SPEC section 7 is live. It is built in `../trk`, by that
+  repository's rules (`../trk/AGENTS.md`). Do not work around a missing
+  endpoint from the CLI: add it to the contract.
 - The contract is kept honest by shared fixtures (SPEC 8.6). Change the
-  contract by changing a fixture, in both repositories.
+  contract by changing a fixture, in both repositories; `make
+  fixtures-sync` copies trk's here and `make fixtures-check` compares.
 - Never point tests or experiments at `trk.hullop.com`. Use a local trk.
-
-## Suggested order
-
-1. Skeleton: module, `cmd/trk`, `--version`, `--help`, the gate, CI.
-2. `internal/api`: the client, its errors, retries and timeouts, against
-   `httptest` and the first fixtures.
-3. `internal/auth`: the device flow with a fake clock; token storage.
-4. `trk login`, `logout`, `whoami`, end to end with `testscript`.
-5. `trk cards`, `trk card show` (human, `--json`, `--markdown`).
-6. `internal/pull` and `trk card pull`, hostile names first.
-7. `trk card take`.
-8. Releases.
-
-The server side (SPEC 7.4) can be built in parallel in `../trk`; steps 1
-to 3 need nothing from it.
