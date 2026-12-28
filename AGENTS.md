@@ -28,8 +28,9 @@ codes.
   staticcheck, golangci-lint, `go test -race ./...`, govulncheck, and the
   cross-builds (SPEC 8.7). Report what ran and what it printed.
 - **Try it for real.** Unit tests do not run the binary; `testscript`
-  tests do, and the final check of any command is running the built
-  binary against a local trk. Say plainly what was and was not tried.
+  tests do, and the final check of any command is running the binary
+  `make try-build` makes against a local trk (see Safety). Say plainly
+  what was and was not tried.
 - **Never commit or run git-modifying commands unless asked.** End each
   change with a suggested commit subject of 50 characters or less.
 - **Ask before deciding the product.** SPEC section 10 lists open
@@ -66,6 +67,13 @@ codes.
 - Card content, and customer notes above all, are internal: `card pull`
   keeps `.trk/` out of git with `.git/info/exclude`.
 - Tests never touch the developer's real config, keychain or network.
+- **Trying it by hand does not either.** Never sign in with `bin/trk` or
+  the installed `trk` for a trial: they use the system keychain, whatever
+  `HOME` says. `make try-build` makes `bin/try/trk`, the scripts' own trk
+  (`TestMain` in `cmd/trk/main_test.go`): no keychain, no browser, a fixed
+  clock and host name, and its session and config in a file under `$WORK`.
+  Set both, always (without `TRK_HOST` it talks to production):
+  `export WORK=$(mktemp -d) TRK_HOST=http://localhost:4000`.
 
 ### Output
 

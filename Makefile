@@ -3,7 +3,7 @@
 TOOL      := go tool -modfile=tools/go.mod
 PLATFORMS := darwin/amd64 darwin/arm64 linux/amd64 linux/arm64 windows/amd64 windows/arm64
 
-.PHONY: check check-os check-static deps update fmt tidy vet staticcheck lint test vulncheck cross build release release-check release-snapshot fixtures-sync fixtures-check
+.PHONY: check check-os check-static deps update fmt tidy vet staticcheck lint test vulncheck cross build try-build release release-check release-snapshot fixtures-sync fixtures-check
 
 check: fmt tidy vet staticcheck lint test vulncheck cross
 
@@ -56,6 +56,11 @@ cross:
 
 build:
 	go build -o bin/trk ./cmd/trk
+
+# trk to try by hand against a local Trk: the test binary, which acts as
+# trk without the system's keychain. Needs $WORK and $TRK_HOST (AGENTS.md).
+try-build:
+	go test -c -o bin/try/trk ./cmd/trk
 
 # Cuts a release: make release bumps the patch version of the last tag
 # (0.4.0 -> 0.4.1); BUMP=minor or BUMP=major for bigger steps, or V=1.2.3.
