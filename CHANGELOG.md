@@ -2,7 +2,7 @@
 
 What changed in each release of `trk`, for the people who use it.
 
-## Unreleased
+## 0.6.0
 
 - `trk login --read-only` signs in to a session that can read and never
   change anything. `trk login` and `trk whoami` say when a session only
