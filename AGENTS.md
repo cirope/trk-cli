@@ -39,12 +39,13 @@ codes.
 
 ### Go
 
-- The current stable Go; `go.mod` pins `go` and `toolchain`.
+- The current stable Go, set by the `go` line in `go.mod` and
+  `tools/go.mod`.
 - Standard library first. A new dependency needs a line in SPEC 8.2
   saying why. No assertion libraries, no mocking frameworks, no HTTP or
   JSON or logging libraries.
-- Development tools are pinned with the `tool` directive and run with
-  `go tool`.
+- Development tools are pinned in `tools/go.mod` and run with
+  `go tool -modfile=tools/go.mod <tool>`, as the Makefile does.
 - Everything under `internal/`. `cmd/trk/main.go` only wires and exits.
 - `context.Context` first on anything that does I/O, from
   `signal.NotifyContext` in `main`. Every request has a timeout.

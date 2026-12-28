@@ -590,8 +590,9 @@ implementing session must follow day to day.
 
 ### 8.1 Language and layout
 
-- **Go**, the current stable release. `go.mod` pins the language version
-  and a `toolchain`, so every machine and CI build with the same one.
+- **Go**, the current stable release, set by the `go` line in `go.mod`
+  and `tools/go.mod`, so every machine and CI build with at least that
+  one.
 - One module, one binary named `trk`.
 
 ```
@@ -629,9 +630,10 @@ library (`encoding/json`), a logging library (`log/slog`), a
 configuration framework, a colour library (a dozen lines), an assertion
 library, a mocking framework (`net/http/httptest` and small interfaces).
 
-- Development tools (linters, release tooling) are pinned in `go.mod`
-  with the `tool` directive and run with `go tool`, not installed by hand
-  at whatever version someone has.
+- Development tools (linters, release tooling) are pinned in
+  `tools/go.mod` with the `tool` directive and run with
+  `go tool -modfile=tools/go.mod <tool>`, not installed by hand at
+  whatever version someone has.
 - `go mod tidy` leaves no diff. `go.sum` is committed. No `replace`
   directives. No vendoring.
 
