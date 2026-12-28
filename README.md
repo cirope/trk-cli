@@ -126,6 +126,16 @@ Credential Manager, Secret Service on Linux), or in a private file in your
 config directory when there is no keychain. `trk whoami` shows who you
 are; `trk logout` revokes the session.
 
+```sh
+trk login --read-only
+```
+
+A read-only session can see everything you can and never change anything,
+which makes it safer to hand to an agent: Trk refuses every change, with
+exit code 5. You can also choose "Read only" in the browser after a plain
+`trk login`. `trk whoami` says when the session only reads; to change that,
+sign in again.
+
 ## Commands
 
 | Command | What it does |
@@ -146,12 +156,15 @@ are; `trk logout` revokes the session.
 | `trk board new <name>` | Creates a board; `--parent` makes it a subproject. `--repo`, `--language`, `--status`, `--detail Name=Value`. |
 | `trk board edit <board>` | Changes only what you give; `--detail` adds or replaces one detail, `--remove-detail` removes one. `--area <name> --covers <text> --people <me,email…>` adds or updates an area (who is in charge of what); `--remove-area` removes one. `--agent-minutes N --agent-max-minutes N` set how long Trk's agent works a turn (`""` inherits). |
 | `trk inbox` | The cards waiting for you and why (`--snoozed`, `--done`). `trk inbox done <card>`; `trk inbox snooze <card> <later_today\|tomorrow\|next_week\|date>`. |
-| `trk login`, `logout`, `whoami` | Sign in and out. |
+| `trk login`, `logout`, `whoami` | Sign in and out. `trk login --read-only` for a session that can't change anything. |
+| `trk guide` | Trk's guide for agents, as Markdown: how to connect, the everyday tasks, what to ask first. Works without signing in. |
 
 `<card>` is a card id (`BaHtsbhzVDa9`) or its URL, as copied from the
 browser. Run `trk <command> --help` for every flag and an example.
 
 ### With your own agent
+
+New to Trk? `trk guide` prints everything an agent needs to get started.
 
 `trk card take` turns Trk's agent off **before** moving the card, so the
 move never starts it, and every step is safe to repeat. The card's

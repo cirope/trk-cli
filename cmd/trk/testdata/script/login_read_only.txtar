@@ -1,0 +1,40 @@
+# --read-only asks for a session that only reads, and says it is one.
+fake-trk device.code.read_only.fast device.token.ok me.read_only card.take.read_only session.delete.ok
+exits 0 trk login --read-only
+stdout '^Signed in as Franco Catena \(Hullop\), read only\.$'
+exits 0 trk whoami
+stdout '^Access: +read only$'
+
+# Trk refuses changes: exit 5, in its own words.
+exits 5 trk card take BaHtsbhzVDa9
+stderr 'This connection can only read\.'
+stderr 'run `trk login` again'
+exits 5 trk card take BaHtsbhzVDa9 --json
+stderr '"code":"refused"'
+
+# Signing out works.
+exits 0 trk logout
+! stderr .
+
+# The person can choose read only in the browser too: trk says so.
+fake-trk device.code.fast device.token.ok me.read_only
+exits 0 trk login
+stdout 'read only'
+
+# A session that can make changes is not called read only.
+fake-trk device.code.fast device.token.ok me.ok
+exits 0 trk login
+stdout '^Signed in as Franco Catena \(Hullop\)\.$'
+exits 0 trk whoami
+! stdout 'read only'
+
+# A Trk that does not know read-only sessions gives one that can make
+# changes: end it, keep the one there was, and say so.
+fake-trk device.code.fast device.code.read_only.fast device.token.ok me.ok me.no_access session.delete.ok
+exits 0 trk login
+exits 5 trk login --read-only --verbose
+! stdout .
+stderr 'cannot sign in read only'
+stderr 'method=DELETE path=/api/v1/session status=204'
+exits 0 trk whoami
+stdout 'Franco Catena'

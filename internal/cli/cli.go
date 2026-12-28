@@ -151,7 +151,7 @@ func newRootCmd(a *app) *cobra.Command {
 
 	root.AddCommand(newLoginCmd(a), newLogoutCmd(a), newWhoamiCmd(a),
 		newCardsCmd(a, "cards"), newCardCmd(a), newBoardsCmd(a), newBoardCmd(a), newInboxCmd(a),
-		newVersionCmd(a))
+		newGuideCmd(a), newVersionCmd(a))
 	return root
 }
 

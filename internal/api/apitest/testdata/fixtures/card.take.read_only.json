@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/cards/BaHtsbhzVDa9/take"
+  },
+  "response": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "read_only",
+        "message": "This connection can only read. To make changes, run `trk login` again and choose \"Read and make changes\"."
+      }
+    }
+  }
+}

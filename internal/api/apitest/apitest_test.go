@@ -32,8 +32,8 @@ func TestEveryFixtureIsWellFormed(t *testing.T) {
 	}
 	for _, name := range names {
 		f := Load(t, name)
-		if f.Request.Method == "" || !strings.HasPrefix(f.Request.Path, "/api/v1/") {
-			t.Errorf("%s: request needs a method and an /api/v1/ path, got %q %q", name, f.Request.Method, f.Request.Path)
+		if f.Request.Method == "" || !strings.HasPrefix(f.Request.Path, "/api/v1/") && f.Request.Path != "/agents.md" {
+			t.Errorf("%s: request needs a method and an /api/v1/ path (or /agents.md), got %q %q", name, f.Request.Method, f.Request.Path)
 		}
 		if f.Response.Status < 100 {
 			t.Errorf("%s: response needs a status", name)

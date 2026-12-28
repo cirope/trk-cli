@@ -24,14 +24,15 @@ const (
 
 // Device is the part of the API the device flow needs.
 type Device interface {
-	DeviceCode(ctx context.Context, clientName string) (*api.DeviceCode, error)
+	DeviceCode(ctx context.Context, clientName string, access api.Access) (*api.DeviceCode, error)
 	DeviceToken(ctx context.Context, deviceCode string) (*api.TokenGrant, error)
 }
 
 // Login asks for a device code, calls show so the person can approve it,
 // then polls until it is approved, denied, expired, or ctx is done.
-func Login(ctx context.Context, d Device, clientName string, show func(*api.DeviceCode)) (*api.TokenGrant, error) {
-	code, err := d.DeviceCode(ctx, clientName)
+// access is the most the person can approve; empty leaves it to them.
+func Login(ctx context.Context, d Device, clientName string, access api.Access, show func(*api.DeviceCode)) (*api.TokenGrant, error) {
+	code, err := d.DeviceCode(ctx, clientName, access)
 	if err != nil {
 		return nil, err
 	}

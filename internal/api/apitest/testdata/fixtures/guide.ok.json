@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/agents.md",
+    "query": {
+      "lang": "en"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "text/markdown; charset=utf-8"
+    },
+    "body": "# Work with Trk\n\nFollow the steps in order.\n\n## 1. Choose how to connect\n\nUse the `trk` CLI.\n"
+  }
+}

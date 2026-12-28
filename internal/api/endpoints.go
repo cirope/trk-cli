@@ -30,10 +30,14 @@ func checkID(id string) error {
 }
 
 // DeviceCode starts signing in. clientName names this machine on the
-// approval page and in the person's sessions.
-func (c *Client) DeviceCode(ctx context.Context, clientName string) (*DeviceCode, error) {
+// approval page and in the person's sessions. access is the most the
+// person can approve; empty leaves it to them.
+func (c *Client) DeviceCode(ctx context.Context, clientName string, access Access) (*DeviceCode, error) {
 	var out DeviceCode
 	body := map[string]string{"client_name": clientName}
+	if access != "" {
+		body["access"] = string(access)
+	}
 	if err := c.Do(ctx, http.MethodPost, "/device/code", nil, body, &out); err != nil {
 		return nil, fmt.Errorf("starting to sign in: %w", err)
 	}

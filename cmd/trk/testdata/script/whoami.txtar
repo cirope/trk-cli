@@ -11,6 +11,7 @@ exits 0 trk whoami
 stdout 'Franco Catena <franco@example.com>'
 stdout 'Organization: +Hullop'
 stdout 'Host: +http://127.0.0.1'
+! stdout 'Access'
 stdout 'Session expires: +.*2027'
 ! stdout test_access_token
 

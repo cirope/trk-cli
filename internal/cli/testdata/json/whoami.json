@@ -11,6 +11,7 @@
   "host": "http://TRK_HOST",
   "session": {
     "name": "Trk CLI on test-host",
-    "expires_at": "2027-02-11T12:00:00Z"
+    "expires_at": "2027-02-11T12:00:00Z",
+    "access": "full"
   }
 }

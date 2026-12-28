@@ -47,7 +47,17 @@ type Organization struct {
 type Session struct {
 	Name      string    `json:"name"`
 	ExpiresAt time.Time `json:"expires_at"`
+	Access    Access    `json:"access"` // Empty from a trk without read-only sessions.
 }
+
+// Access is what a session may do.
+type Access string
+
+// The kinds of access.
+const (
+	AccessFull Access = "full"
+	AccessRead Access = "read" // Only reads: trk refuses every change.
+)
 
 // CardPage is one page of cards.
 type CardPage struct {

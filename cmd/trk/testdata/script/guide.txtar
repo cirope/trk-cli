@@ -1,0 +1,25 @@
+# The guide for agents, as the server writes it, without signing in.
+fake-trk guide.ok
+fixture-body guide.ok guide.md
+exits 0 trk guide
+cmp stdout guide.md
+! stderr .
+
+# It is public: the session never goes with the request.
+env TRK_TOKEN=test_access_token
+exits 0 trk guide --verbose
+cmp stdout guide.md
+stderr 'path=/agents.md'
+! stderr test_access_token
+
+# --help has an example.
+exits 0 trk guide --help
+stdout 'trk guide \|'
+
+exits 2 trk guide extra
+stderr 'takes no arguments'
+
+# A Trk that cannot be reached: exit 1, and say what failed.
+env TRK_HOST=http://127.0.0.1:1
+exits 1 trk guide
+stderr 'trk: getting the guide'

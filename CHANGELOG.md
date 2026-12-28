@@ -4,6 +4,10 @@ What changed in each release of `trk`, for the people who use it.
 
 ## Unreleased
 
+- `trk login --read-only` signs in to a session that can read and never
+  change anything. `trk login` and `trk whoami` say when a session only
+  reads, and their JSON gains `session.access` (`full` or `read`).
+- `trk guide` shows Trk's guide for agents in the terminal.
 - `trk logout` no longer warns that the session may still be valid when Trk
   does not accept it: Trk now revokes sessions even when single sign-on has
   to be renewed, so one it does not accept is already dead.

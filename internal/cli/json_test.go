@@ -26,6 +26,8 @@ func TestJSONContract(t *testing.T) {
 		args     []string
 	}{
 		{"whoami", []string{"me.ok"}, []string{"whoami"}},
+		{"whoami_read_only", []string{"me.read_only"}, []string{"whoami"}},
+		{"guide", []string{"guide.ok"}, []string{"guide"}},
 		{"cards", []string{"cards.list.ok"}, []string{"cards"}},
 		{"card_show", []string{"card.get.ok"}, []string{"card", "show", "BaHtsbhzVDa9"}},
 		{"card_take", []string{"card.take.ok"}, []string{"card", "take", "BaHtsbhzVDa9", "--no-pull"}},

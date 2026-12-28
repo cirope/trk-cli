@@ -11,6 +11,7 @@
         "name": "Hullop"
       },
       "session": {
+        "access": "full",
         "expires_at": "2027-02-11T12:00:00Z",
         "name": "Trk CLI on test-host"
       },

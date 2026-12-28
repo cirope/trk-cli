@@ -34,7 +34,7 @@ func mustTime(s string) time.Time {
 
 func TestDeviceCode(t *testing.T) {
 	c, srv := fixtureClient(t, "", "device.code.ok")
-	got, err := c.DeviceCode(context.Background(), "test-host")
+	got, err := c.DeviceCode(context.Background(), "test-host", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -101,7 +101,7 @@ func TestMe(t *testing.T) {
 	want := &Me{
 		User:         User{ID: "Us9rFrancoX2", Name: "Franco Catena", Email: "franco@example.com"},
 		Organization: Organization{ID: "Qr9HuLLop2Zx", Name: "Hullop"},
-		Session:      Session{Name: "Trk CLI on test-host", ExpiresAt: mustTime("2027-02-11T12:00:00Z")},
+		Session:      Session{Name: "Trk CLI on test-host", ExpiresAt: mustTime("2027-02-11T12:00:00Z"), Access: AccessFull},
 	}
 	if diff := cmp.Diff(want, got); diff != "" {
 		t.Errorf("(-want +got):\n%s", diff)

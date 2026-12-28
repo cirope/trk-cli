@@ -20,7 +20,7 @@ type fakeDevice struct {
 	start  time.Time
 }
 
-func (f *fakeDevice) DeviceCode(context.Context, string) (*api.DeviceCode, error) {
+func (f *fakeDevice) DeviceCode(context.Context, string, api.Access) (*api.DeviceCode, error) {
 	f.start = time.Now()
 	c := f.code
 	return &c, nil
@@ -65,7 +65,7 @@ func TestLoginPollsUntilApproved(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		f := newFake("authorization_pending", "authorization_pending", "")
 		var shown *api.DeviceCode
-		grant, err := Login(t.Context(), f, "test-host", func(c *api.DeviceCode) { shown = c })
+		grant, err := Login(t.Context(), f, "test-host", "", func(c *api.DeviceCode) { shown = c })
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -84,7 +84,7 @@ func TestLoginPollsUntilApproved(t *testing.T) {
 func TestLoginSlowsDown(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		f := newFake("slow_down", "authorization_pending", "")
-		if _, err := Login(t.Context(), f, "h", func(*api.DeviceCode) {}); err != nil {
+		if _, err := Login(t.Context(), f, "h", "", func(*api.DeviceCode) {}); err != nil {
 			t.Fatal(err)
 		}
 		// RFC 8628 3.5: slow_down adds 5 seconds to the interval for good.
@@ -98,7 +98,7 @@ func TestLoginDefaultsAMissingInterval(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		f := newFake("")
 		f.code.Interval = 0
-		if _, err := Login(t.Context(), f, "h", func(*api.DeviceCode) {}); err != nil {
+		if _, err := Login(t.Context(), f, "h", "", func(*api.DeviceCode) {}); err != nil {
 			t.Fatal(err)
 		}
 		if got := f.offsets(); !slices.Equal(got, []int{5}) {
@@ -121,7 +121,7 @@ func TestLoginEnds(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
 				f := newFake(tt.script...)
-				_, err := Login(t.Context(), f, "h", func(*api.DeviceCode) {})
+				_, err := Login(t.Context(), f, "h", "", func(*api.DeviceCode) {})
 				if !errors.Is(err, tt.want) {
 					t.Errorf("err = %v, want %v", err, tt.want)
 				}
@@ -138,7 +138,7 @@ func TestLoginStopsOnCancel(t *testing.T) {
 		f := newFake("authorization_pending")
 		ctx, cancel := context.WithCancel(t.Context())
 		time.AfterFunc(7*time.Second, cancel)
-		_, err := Login(ctx, f, "h", func(*api.DeviceCode) {})
+		_, err := Login(ctx, f, "h", "", func(*api.DeviceCode) {})
 		if !errors.Is(err, context.Canceled) {
 			t.Errorf("err = %v, want context.Canceled", err)
 		}
@@ -151,7 +151,7 @@ func TestLoginStopsOnCancel(t *testing.T) {
 func TestLoginOtherErrorsEndTheFlow(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		f := newFake("server_error")
-		_, err := Login(t.Context(), f, "h", func(*api.DeviceCode) {})
+		_, err := Login(t.Context(), f, "h", "", func(*api.DeviceCode) {})
 		var apiErr *api.Error
 		if !errors.As(err, &apiErr) || apiErr.Code != "server_error" {
 			t.Errorf("err = %v, want the server's error", err)

@@ -126,6 +126,10 @@ Signed in as Franco Catena (Hullop).
 - `--host <url>` for another install (default `https://trk.hullop.com`,
   or `TRK_HOST`).
 - `--no-browser` never tries to open one.
+- `--read-only` asks for a session that can only read. The person can also
+  choose that in the browser, so the CLI goes by what `/me` says, and says
+  "read only". A server that gives a session that can make changes anyway
+  (older than this) gets it revoked: nothing is kept, exit 5.
 - Signing in again replaces the session for that host.
 - With several organizations, the person picks one **in the browser**,
   while approving. The CLI never asks.
@@ -136,7 +140,8 @@ Signed in as Franco Catena (Hullop).
   It succeeds even when the server cannot be reached (it says so). A
   401 means the token no longer works, so it counts as revoked (see 6.3).
 - `trk whoami` prints the person, the organization, the host, and when
-  the session expires. Exit code 4 when not signed in (see 4.8).
+  the session expires, and says when it only reads. Exit code 4 when not
+  signed in (see 4.8).
 
 ### 4.3 `trk cards` (alias of `trk card list`)
 
@@ -233,6 +238,12 @@ Work on this branch, and the pull request finds its card:
   command exits non-zero and says what is left. It is safe to run again:
   every step is a no-op when already true.
 - `--no-pull` skips step 4.
+
+### 4.6.1 `trk guide`
+
+Prints the server's guide for agents (`/agents.md`), untouched, in English
+as the rest of the CLI. Public: it works without signing in and never sends
+the token. `--json` gives `url` and `markdown`.
 
 ### 4.7 Global flags and environment
 
@@ -410,6 +421,9 @@ loaded whole). This section is the contract between the two.
   organization's** (indistinguishable, as in the web app), `409`
   conflict, `422` validation (with `fields`), `429` slow down (with
   `Retry-After`), `5xx` server trouble.
+- With a read-only token, everything but a GET is `403 read_only`, with a
+  message to show as it comes. Signing out (`DELETE /api/v1/session`) is
+  the exception.
 - Lists are paged: `?limit=` (default 30, at most 100) and
   `?page_token=`; the answer has `items` and, when there is more,
   `next_page_token`. Counts come separately when the CLI needs them.
@@ -420,11 +434,12 @@ loaded whole). This section is the contract between the two.
 
 | Method and path | Purpose |
 |---|---|
-| `POST /api/v1/device/code` | Start signing in. Body: `client_name` (e.g. the hostname). |
+| `POST /api/v1/device/code` | Start signing in. Body: `client_name` (e.g. the hostname) and, optionally, `access`: `read` or `full` (the default), the most the person can approve; with `full` they choose. Anything else is `400 {"error": "invalid_request"}`. |
 | `POST /api/v1/device/token` | Poll. Body: `device_code`. Answers the token, or `authorization_pending`, `slow_down`, `access_denied`, `expired_token`. |
 | `GET /cli/approve` | The browser page (a LiveView), not part of the API. |
 | `DELETE /api/v1/session` | Revoke this token. |
-| `GET /api/v1/me` | Person, organization, token expiry. |
+| `GET /api/v1/me` | Person, organization, token expiry and `session.access` (`full` or `read`). |
+| `GET /agents.md` | The guide for agents, public Markdown, outside `/api/v1`. `?lang=` (`en`, `es`) picks the language. |
 | `GET /api/v1/boards` | The organization's boards, a page at a time (`limit`, `page_token`): those part of no other first, in the team's order. Each: `id`, `name`, `status`, `repository`, `language`, `parent` (`{id, name}` or null), `columns` (`id`, `name`, `role`, in order), `details` (its own `{name, value}` items for the agent), `areas` (its own `{name, covers, people}`: who is in charge of what, `people` as ids), `url`, `agent_minutes` and `agent_max_minutes` (its own minutes for a turn of Trk's agent, and the most a turn can grow to; null inherits), `agent_time` (`{minutes, max_minutes}` in effect, inherited up the parent chain; 15 and 45 by default). |
 | `POST /api/v1/boards` | Create a board. Body: `name` (required); `parent` (a board's id or name: makes it a subproject), `repo` (`owner/name`, one board per repository), `language` (`en` or `es`, the code and pull request language), `status` (`active`, `on_hold`, `completed`), `details` (`[{name, value}]`), `areas` (`[{name, covers, people}]`, each person `me`, an email or an id of a member), `agent_minutes` and `agent_max_minutes` (integers 5 to 120). It gets the usual columns (To do, In progress, Review, Done). `201` with the board as in the list. `422 validation_failed` with `fields`, `404` for an unknown parent, `409 ambiguous_board` for a parent name two boards share. |
 | `PATCH /api/v1/boards/:board` | Change a board, by id or name. Only the fields sent change: `name`, `parent` (id or name; `""` takes it out of its parent), `repo`, `language`, `status`, `details` and `areas` (each the whole new list: read the board first to change one item), `agent_minutes` and `agent_max_minutes` (5 to 120; null inherits from the boards above). `200` with the board as in the list. `422` with `fields` (a pair where a turn would start with more than its most, counting what is inherited, names `agent_minutes` or `agent_max_minutes`), `404`, `409 ambiguous_board` as for creating. |
